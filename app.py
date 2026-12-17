@@ -32,6 +32,21 @@ def load_model():
         return None
     return joblib.load(MODEL_PATH)
 
+
+@st.cache_resource
+def load_model():
+    if not MODEL_PATH.exists():
+        from train_model import main
+        main()
+
+    if not MODEL_PATH.exists():
+        raise FileNotFoundError(
+            f"Model file not found at: {MODEL_PATH}"
+        )
+
+    return joblib.load(MODEL_PATH)
+
+
 @st.cache_data
 def load_data():
     return pd.read_csv(DATA_PATH)
