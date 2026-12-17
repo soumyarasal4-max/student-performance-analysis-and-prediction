@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.streamlit/
+models/*.joblib
+outputs/*.json
+outputs/*.csv
