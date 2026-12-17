@@ -1,3 +1,30 @@
-model,MAE,RMSE,R2
-Linear Regression,5.779,7.096,0.714
-Random Forest,5.776,7.227,0.703
+
+{
+  "best_model": "Linear Regression",
+  "feature_columns": [
+    "study_hours",
+    "attendance_percentage",
+    "previous_score",
+    "assignment_score",
+    "sleep_hours"
+  ],
+  "target_column": "final_score",
+  "training_rows": 800,
+  "testing_rows": 200,
+  "results": [
+    {
+      "model": "Linear Regression",
+      "MAE": 5.779,
+      "RMSE": 7.096,
+      "R2": 0.714
+    },
+    {
+      "model": "Random Forest",
+      "MAE": 5.776,
+      "RMSE": 7.227,
+      "R2": 0.703
+    }
+  ],
+  "dataset_note": "The included dataset is synthetic demonstration data."
+}
+
