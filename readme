@@ -1,0 +1,112 @@
+# Student Academic Performance Prediction
+
+A beginner-friendly Data Science project using Python, Pandas, visualisation, and regression models.
+
+## Important note about the included data
+`data/student_performance_demo.csv` contains **synthetic demonstration data generated for this project**. It is not collected from real students and must not be presented as real-world evidence. For a graded submission, ask your faculty whether synthetic data is acceptable. If not, replace it with a properly sourced, anonymised dataset and document its source.
+
+## Project features
+- Explore student-related data.
+- Visualise score distributions and relationships.
+- Train and compare Linear Regression and Random Forest regression models.
+- Evaluate models using MAE, RMSE, and R².
+- Predict an estimated final score through a Streamlit dashboard.
+
+## Dataset columns
+| Column | Meaning |
+|---|---|
+| study_hours | Study hours per day |
+| attendance_percentage | Attendance from 0 to 100 |
+| previous_score | Previous exam score from 0 to 100 |
+| assignment_score | Assignment score from 0 to 100 |
+| sleep_hours | Sleep hours per day |
+| final_score | Target score to predict, from 0 to 100 |
+
+## A. Run in VS Code (Windows)
+
+1. Install Python 3.10 or later from https://www.python.org/downloads/
+2. Extract this project ZIP.
+3. Open the extracted `student_performance_prediction` folder in VS Code.
+4. Open Terminal → New Terminal.
+5. Create a virtual environment:
+
+   ```bash
+   py -m venv .venv
+   ```
+
+6. Activate it:
+
+   ```bash
+   .venv\Scripts\activate
+   ```
+
+7. Install dependencies:
+
+   ```bash
+   python -m pip install -r requirements.txt
+   ```
+
+8. Train and evaluate the models:
+
+   ```bash
+   python train_model.py
+   ```
+
+9. Start the dashboard:
+
+   ```bash
+   python -m streamlit run app.py
+   ```
+
+10. Your browser should open the dashboard. If not, open the local URL printed in the terminal (usually http://localhost:8501).
+
+### macOS/Linux activation
+Use `source .venv/bin/activate` instead of the Windows activation command.
+
+## B. Run in Google Colab
+
+1. Open https://colab.research.google.com/
+2. Upload `student_performance_colab.ipynb` from this folder, or create a new notebook.
+3. Upload `data/student_performance_demo.csv` when prompted.
+4. Run notebook cells from top to bottom.
+5. The notebook trains both models and displays evaluation metrics and charts.
+
+Colab is suitable for model training and analysis. For the full Streamlit dashboard, VS Code is the simpler option. You can also run Streamlit from Colab using additional tunnelling setup, but that is not required for this project.
+
+## Project workflow
+1. Data collection / dataset selection
+2. Data inspection and preprocessing
+3. Exploratory Data Analysis (EDA)
+4. Train-test split (80% training, 20% testing)
+5. Model training
+6. Evaluation using MAE, RMSE and R²
+7. Interactive prediction dashboard
+
+## Models
+- Linear Regression: a simple baseline regression model.
+- Random Forest Regressor: an ensemble model that can learn non-linear patterns.
+
+The training script selects the model with the higher test-set R² score. Do not assume one model will always be better; report the actual results produced when you run the project.
+
+## Replace the demo dataset
+Use a CSV containing the exact column names listed above. Keep feature values numeric and `final_score` as the target. Replace `data/student_performance_demo.csv`, then rerun `python train_model.py`.
+
+Use data only when you have permission and an appropriate source. Avoid personal identifiers. Do not claim correlation proves causation.
+
+## Viva points
+- **What is Data Science?** Extracting useful information and insights from data using statistical and computational methods.
+- **What is supervised learning?** Learning a relationship from examples that contain both inputs and known target outputs.
+- **Why regression?** The target is a numerical score.
+- **What is a feature?** An input variable used by the model.
+- **What is the target?** The value the model is trained to estimate (`final_score`).
+- **Why split the data?** To evaluate the model on records it did not train on.
+- **What is MAE?** The average absolute difference between actual and predicted scores.
+- **What is RMSE?** The square root of the average squared prediction error; larger errors are penalised more.
+- **What is R²?** A measure of how much variation in the target is explained by the model relative to a mean baseline. It can be negative on poor predictions.
+- **Does this predict a student's future with certainty?** No. It gives an estimate based on the available data and selected features.
+
+## Limitations
+- Demonstration data is synthetic and cannot establish real student-performance relationships.
+- The selected inputs do not represent every factor affecting academic performance.
+- Model quality depends on the quality, size, representativeness, and source of the dataset.
+- Predictions are educational demonstrations, not decisions about students.
